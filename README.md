@@ -18,11 +18,11 @@ Add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/truewebber/swift-protoreflect.git", from: "6.0.0")
+    .package(url: "https://github.com/truewebber/swift-protoreflect.git", from: "7.0.0")
 ]
 ```
 
-> **Note:** If you are upgrading from 4.x, see the [Migration Guide](MIGRATION_GUIDE.md) for details on breaking changes.
+> **Note:** If you are upgrading from 6.x or earlier, see the [Migration Guide](MIGRATION_GUIDE.md) for details on breaking changes.
 
 ## Basic Usage
 
@@ -120,7 +120,7 @@ Examples are organized by topic:
 
 - Swift 6.2+
 - macOS 12.0+ / iOS 15.0+
-- **Recommended:** SwiftProtoReflect 6.0.0+
+- **Recommended:** SwiftProtoReflect 7.0.0+
 
 ## Dependencies
 
