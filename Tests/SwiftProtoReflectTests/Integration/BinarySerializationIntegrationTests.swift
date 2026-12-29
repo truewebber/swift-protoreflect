@@ -202,11 +202,13 @@ final class BinarySerializationIntegrationTests: XCTestCase {
     try msgB.set(msgA, forField: "a")
     let data = try binarySerializer.serialize(msgB)
 
+    // Immutable copy: the child tasks must not capture the mutable `descB` var.
+    let descriptor = descB
     try await withThrowingTaskGroup(of: Void.self) { group in
       for _ in 0..<20 {
         group.addTask {
           let opts = DeserializationOptions(typeRegistry: registry)
-          let decoded = try await BinaryDeserializer(options: opts).deserialize(data, using: descB)
+          let decoded = try await BinaryDeserializer(options: opts).deserialize(data, using: descriptor)
           let decodedA = try decoded.get(forField: "a") as? DynamicMessage
           _ = try decodedA?.get(forField: "v")
         }

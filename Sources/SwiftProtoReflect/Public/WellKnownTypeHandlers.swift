@@ -196,7 +196,7 @@ public struct TimestampHandler: WellKnownTypeHandler {
   // MARK: - Timestamp Representation
 
   /// Specialized representation of Timestamp.
-  public struct TimestampValue: Equatable, CustomStringConvertible {
+  public struct TimestampValue: Equatable, CustomStringConvertible, Sendable {
 
     /// Seconds of UTC time since Unix epoch (1970-01-01T00:00:00Z).
     public let seconds: Int64
@@ -436,7 +436,7 @@ public struct DurationHandler: WellKnownTypeHandler {
   // MARK: - Duration Representation
 
   /// Specialized representation of Duration.
-  public struct DurationValue: Equatable, CustomStringConvertible {
+  public struct DurationValue: Equatable, CustomStringConvertible, Sendable {
 
     /// Signed seconds of the span of time.
     public let seconds: Int64
@@ -829,7 +829,7 @@ public struct FieldMaskHandler: WellKnownTypeHandler {
   // MARK: - FieldMask Representation
 
   /// Specialized representation of FieldMask.
-  public struct FieldMaskValue: Equatable, CustomStringConvertible {
+  public struct FieldMaskValue: Equatable, CustomStringConvertible, Sendable {
 
     /// Field paths.
     public let paths: [String]
@@ -1086,7 +1086,7 @@ public struct StructHandler: WellKnownTypeHandler {
   // MARK: - Struct Representation
 
   /// Specialized representation of Struct.
-  public struct StructValue: Equatable, CustomStringConvertible {
+  public struct StructValue: Equatable, CustomStringConvertible, Sendable {
 
     /// Structure fields.
     public let fields: [String: ValueValue]
@@ -1171,7 +1171,7 @@ public struct StructHandler: WellKnownTypeHandler {
   // MARK: - Value Representation
 
   /// Specialized representation for google.protobuf.Value.
-  public enum ValueValue: Equatable, CustomStringConvertible {
+  public enum ValueValue: Equatable, CustomStringConvertible, Sendable {
     /// The null value.
     case nullValue
     /// A numeric (double) value.
@@ -1493,7 +1493,7 @@ public struct AnyHandler: WellKnownTypeHandler {
   /// Specialized representation of Any.
   ///
   /// Any contains an arbitrary serialized message with type URL for type erasure.
-  public struct AnyValue: Equatable, CustomStringConvertible {
+  public struct AnyValue: Equatable, CustomStringConvertible, Sendable {
 
     // MARK: - Properties
 

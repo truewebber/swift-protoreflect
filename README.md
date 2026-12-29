@@ -6,7 +6,7 @@ A Swift library for dynamic Protocol Buffers message manipulation without pre-co
 [![Swift Package Index](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Ftruewebber%2Fswift-protoreflect%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/truewebber/swift-protoreflect)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat)](LICENSE)
 [![Coverage](https://img.shields.io/badge/line%20coverage-95.6%25-brightgreen.svg?style=flat)](#quality-metrics)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/truewebber/swift-protoreflect)
+[![Context7](https://img.shields.io/badge/Context7-docs-059669.svg?style=flat)](https://context7.com/truewebber/swift-protoreflect)
 
 ## Overview
 
@@ -118,13 +118,13 @@ Examples are organized by topic:
 
 ## Requirements
 
-- Swift 5.9+
+- Swift 6.2+
 - macOS 12.0+ / iOS 15.0+
 - **Recommended:** SwiftProtoReflect 6.0.0+
 
 ## Dependencies
 
-- [SwiftProtobuf](https://github.com/apple/swift-protobuf) 1.29.0+
+- [SwiftProtobuf](https://github.com/apple/swift-protobuf) 1.44.0+
 
 ## Documentation
 

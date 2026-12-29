@@ -184,7 +184,11 @@ public enum WellKnownSupportPhase: Int, CaseIterable, Sendable {
 // MARK: - Well-Known Type Handler Protocol
 
 /// Protocol for handling specific well-known types.
-public protocol WellKnownTypeHandler {
+///
+/// The protocol is stateless (static requirements only) and refines `Sendable`, so handler
+/// metatypes (`WellKnownTypeHandler.Type`) can be stored in and returned from
+/// `WellKnownTypesRegistry` across actor boundaries.
+public protocol WellKnownTypeHandler: Sendable {
 
   /// Type that this handler processes.
   static var handledTypeName: String { get }
@@ -288,9 +292,9 @@ public actor WellKnownTypesRegistry {
   /// - Parameters:
   ///   - message: Dynamic message.
   ///   - typeName: Well-known type name.
-  /// - Returns: Specialized object.
+  /// - Returns: Specialized object. It is handed over to the caller (`sending`), so it can leave the actor.
   /// - Throws: WellKnownTypeError.
-  public func createSpecialized(from message: DynamicMessage, typeName: String) throws -> Any {
+  public func createSpecialized(from message: DynamicMessage, typeName: String) throws -> sending Any {
     guard let handler = storage.handlers[typeName] else {
       throw WellKnownTypeError.handlerNotFound(typeName)
     }

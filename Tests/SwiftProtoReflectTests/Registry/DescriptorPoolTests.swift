@@ -323,13 +323,16 @@ final class DescriptorPoolTests: XCTestCase {
     descriptorPool = DescriptorPool(includeBuiltinDescriptors: false)
     try await descriptorPool.addFileDescriptor(fileDescriptor)
 
-    let fieldValues: [String: Any] = [
-      "id": 42,
-      "name": "Test Name",
-    ]
+    // `[String: Any]` is not Sendable, so each call into the actor gets its own dictionary.
+    func makeFieldValues() -> [String: Any] {
+      [
+        "id": 42,
+        "name": "Test Name",
+      ]
+    }
 
     // Act
-    let message = try await descriptorPool.createMessage(forType: "test.TestMessage", fieldValues: fieldValues)
+    let message = try await descriptorPool.createMessage(forType: "test.TestMessage", fieldValues: makeFieldValues())
 
     // Assert
     XCTAssertNotNil(message)
@@ -341,7 +344,7 @@ final class DescriptorPoolTests: XCTestCase {
 
     let nonexistentMessage = try await descriptorPool.createMessage(
       forType: "test.NonexistentMessage",
-      fieldValues: fieldValues
+      fieldValues: makeFieldValues()
     )
     XCTAssertNil(nonexistentMessage)
   }
@@ -579,10 +582,11 @@ final class DescriptorPoolTests: XCTestCase {
     try await descriptorPool.addFileDescriptor(fileDescriptor)
 
     // Act — multiple concurrent read operations via Tasks
+    let pool: DescriptorPool = descriptorPool
     await withTaskGroup(of: MessageDescriptor?.self) { group in
       for _ in 0..<10 {
         group.addTask {
-          await self.descriptorPool.findMessageDescriptor(named: "test.TestMessage")
+          await pool.findMessageDescriptor(named: "test.TestMessage")
         }
       }
       var count = 0

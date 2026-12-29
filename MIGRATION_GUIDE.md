@@ -295,3 +295,59 @@ let opts = JSONSerializationOptions(typeRegistry: TypeRegistry())
 | `DescriptorBridge.fromProtobufDescriptor(_:parent: FileDescriptor?)` | `fromProtobufDescriptor(_:parent: (any DescriptorParent)?)` |
 | `DescriptorBridge.fromProtobufEnumDescriptor(_:parent: Any?)` | `fromProtobufEnumDescriptor(_:parent: (any DescriptorParent)?)` |
 | `MessageFactory.validate(_:syntax:)` | `validate(_:)` |
+
+## Part 3: SwiftProtoReflect v6 → v7
+
+### Breaking: Swift 6.2 and SwiftProtobuf 1.44.0 Are Now Required
+
+| Requirement | v6 | v7 |
+|---|---|---|
+| `swift-tools-version` | 5.9 | 6.2 |
+| SwiftProtobuf | 1.29.0+ | 1.44.0+ |
+| Language mode of the package | Swift 5 | Swift 6 |
+
+SwiftProtobuf 1.44.0 itself requires Swift 6.2, so projects on older toolchains cannot resolve v7. Stay on v6 until you can move to Swift 6.2 or later.
+
+```swift
+// Package.swift
+dependencies: [
+    .package(url: "https://github.com/truewebber/swift-protoreflect.git", from: "7.0.0")
+]
+```
+
+Your own package does not have to adopt the Swift 6 language mode — only the toolchain version matters.
+
+### Breaking: WellKnownTypeHandler Refines Sendable
+
+`WellKnownTypeHandler` is a stateless protocol (static requirements only) and now inherits from `Sendable`. Custom handlers without stored properties need no changes. A handler that stores non-`Sendable` state no longer compiles — remove the state or make it `Sendable`.
+
+```swift
+// v6 — compiled
+struct MyHandler: WellKnownTypeHandler {
+  var cache: NSMutableDictionary  // non-Sendable stored state
+  // ...
+}
+
+// v7
+struct MyHandler: WellKnownTypeHandler {
+  // no stored state; all requirements are static
+  // ...
+}
+```
+
+### WellKnownTypesRegistry Is Callable From Swift 6 Code
+
+In v6 two `WellKnownTypesRegistry` methods returned non-`Sendable` values and could not be called from outside the actor in the Swift 6 language mode. Both work in v7 without call-site changes:
+
+- `getHandler(for:)` — handler metatypes are `Sendable` now.
+- `createSpecialized(from:typeName:)` — returns `sending Any`.
+
+```swift
+let registry = WellKnownTypesRegistry.shared
+let handler = await registry.getHandler(for: WellKnownTypeNames.timestamp)
+let value = try await registry.createSpecialized(from: message, typeName: WellKnownTypeNames.timestamp)
+```
+
+### Well-Known Type Values Are Sendable
+
+`TimestampHandler.TimestampValue`, `DurationHandler.DurationValue`, `FieldMaskHandler.FieldMaskValue`, `StructHandler.StructValue`, `ValueHandler.ValueValue` and `AnyHandler.AnyValue` now conform to `Sendable`. No call-site changes required.

@@ -1,4 +1,4 @@
-internal struct _EnumDescriptor: Equatable {
+internal struct _EnumDescriptor: Equatable, Sendable {
   struct _EnumValue: Equatable {
     let name: String
     let number: Int

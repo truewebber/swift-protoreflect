@@ -9,7 +9,7 @@ import Foundation
 
 // MARK: - _TypeRegistry
 
-internal struct _TypeRegistry {
+internal struct _TypeRegistry: Sendable {
 
   // MARK: - Properties
 

@@ -30,8 +30,8 @@ SwiftProtoReflect utilizes a layered architecture with the following components:
 
 ## 3. Key Technologies and Dependencies
 
-- **Swift 5.9+**: Utilizing mature language features for performance and safety
-- **SwiftProtobuf 1.29.0+**: Apple's Swift Protobuf library for wire format compatibility and low-level operations
+- **Swift 6.2+**: Utilizing mature language features for performance and safety
+- **SwiftProtobuf 1.44.0+**: Apple's Swift Protobuf library for wire format compatibility and low-level operations
 - **Platforms**: macOS 12.0+, iOS 15.0+
 - **No Additional Runtime Dependencies**: Self-contained operation with minimal external requirements
 

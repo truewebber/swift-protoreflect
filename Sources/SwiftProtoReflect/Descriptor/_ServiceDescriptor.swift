@@ -1,4 +1,4 @@
-internal struct _ServiceDescriptor: Equatable {
+internal struct _ServiceDescriptor: Equatable, Sendable {
   struct _MethodDescriptor: Equatable {
     let name: String
     let inputType: String

@@ -1,6 +1,6 @@
 import Foundation
 
-internal struct _FieldDescriptor: Equatable {
+internal struct _FieldDescriptor: Equatable, Sendable {
   let name: String
   let jsonName: String
   let number: Int
@@ -81,7 +81,7 @@ internal enum _FieldType: Equatable {
   case group
 }
 
-internal final class _MapEntryInfo: Equatable {
+internal final class _MapEntryInfo: Equatable, Sendable {
   let keyFieldInfo: _KeyFieldInfo
   let valueFieldInfo: _ValueFieldInfo
 

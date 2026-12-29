@@ -1,4 +1,4 @@
-internal struct _FileDescriptor {
+internal struct _FileDescriptor: Sendable {
   let name: String
   let package: String
   let dependencies: [String]

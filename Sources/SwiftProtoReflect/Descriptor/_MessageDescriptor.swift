@@ -1,4 +1,4 @@
-internal struct _MessageDescriptor {
+internal struct _MessageDescriptor: Sendable {
   let name: String
   let fullName: String
   var syntax: String

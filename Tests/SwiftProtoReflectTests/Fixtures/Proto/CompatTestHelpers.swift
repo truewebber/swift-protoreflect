@@ -41,7 +41,7 @@ enum CompatHelpers {
     proto: P,
     descriptor: MessageDescriptor,
     registry: TypeRegistry,
-    file: StaticString = #file,
+    file: StaticString = #filePath,
     line: UInt = #line,
     validate: (DynamicMessage) throws -> Void
   ) async throws -> DynamicMessage {
@@ -65,7 +65,7 @@ enum CompatHelpers {
     dynamic: DynamicMessage,
     registry: TypeRegistry,
     protoType: P.Type,
-    file: StaticString = #file,
+    file: StaticString = #filePath,
     line: UInt = #line,
     validate: (P) throws -> Void
   ) async throws -> P {
@@ -88,7 +88,7 @@ enum CompatHelpers {
     proto: P,
     descriptor: MessageDescriptor,
     registry: TypeRegistry,
-    file: StaticString = #file,
+    file: StaticString = #filePath,
     line: UInt = #line,
     validateDynamic: (DynamicMessage) throws -> Void,
     buildDynamic: () throws -> DynamicMessage,
@@ -124,7 +124,7 @@ enum CompatHelpers {
   static func assertRoundTrip(
     dynamic: DynamicMessage,
     registry: TypeRegistry,
-    file: StaticString = #file,
+    file: StaticString = #filePath,
     line: UInt = #line,
     validate: (DynamicMessage) throws -> Void
   ) async throws {
